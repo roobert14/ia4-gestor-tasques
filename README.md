@@ -24,3 +24,16 @@ Aplicació de gestió de tasques desenvolupada amb **React** i **Vite**.
 - Eliminar i cancel·lar a la confirmació: la tasca no s’elimina i les dades no canvien.
 - Eliminar i confirmar: la tasca desapareix i el resum es recalcula.
 - Navegació i activació dels botons amb teclat (`Tab` + `Enter`/`Espai`).
+
+## E03 — Formulari de tasca: alta i edició
+
+- Component `FormularioTarea` controlat amb validació de `titol` i `descripcio` (obligatoris després de `trim()`) i comprovació de `prioritat` (`baixa`, `mitjana` o `alta`).
+- Gestió de `onSubmit` amb `preventDefault`, conservant els valors en cas d’error i bloquejant el desament.
+- Accessibilitat amb `label`, `aria-invalid` i `aria-describedby` associats als missatges d’error de cada camp.
+- Reutilització del mateix formulari per a alta (generant un nou `id`) i edició (conservant l’`id` existent), amb opció de cancel·lar sense aplicar canvis i reinici de camps/errors en canviar de tasca.
+
+### Comprovacions manuals (E03)
+- Alta invàlida (camps buits o només amb espais): apareixen els errors i no es crea cap tasca.
+- Alta vàlida: la tasca s’afegeix al llistat, s’actualitza el resum i el formulari es neteja.
+- Edició i cancel·lació: els canvis es desen conservant l’`id`, i cancel·lar descarta la modificació.
+- Canvi de tasca en edició: els camps i errors es reinicien amb les dades de la nova tasca.

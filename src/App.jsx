@@ -1,10 +1,47 @@
 import { useState } from 'react';
 import { tasquesInicials } from './data/tasques';
 import { ListaTareas } from './components/ListaTareas';
+import { FormularioTarea } from './components/FormularioTarea';
 import './App.css';
 
 function App() {
   const [tasques, setTasques] = useState(tasquesInicials);
+  const [tascaAEditar, setTascaAEditar] = useState(null);
+
+  function guardarTasca(dades) {
+    if (tascaAEditar) {
+      setTasques((actuals) =>
+        actuals.map((tasca) =>
+          tasca.id === tascaAEditar.id
+            ? {
+                ...tasca,
+                titol: dades.titol,
+                descripcio: dades.descripcio,
+                prioritat: dades.prioritat,
+              }
+            : tasca
+        )
+      );
+      setTascaAEditar(null);
+    } else {
+      const novaTasca = {
+        id: Date.now(),
+        titol: dades.titol,
+        descripcio: dades.descripcio,
+        prioritat: dades.prioritat,
+        completada: false,
+      };
+      setTasques((actuals) => [...actuals, novaTasca]);
+    }
+  }
+
+  function seleccionarTascaPerEditar(tasca) {
+    setTascaAEditar(tasca);
+  }
+
+  function cancelarEdicio() {
+    setTascaAEditar(null);
+  }
 
   function canviarEstatTasca(id) {
     setTasques((actuals) =>
@@ -23,6 +60,10 @@ function App() {
     if (!confirmat) return;
 
     setTasques((actuals) => actuals.filter((t) => t.id !== id));
+
+    if (tascaAEditar && tascaAEditar.id === id) {
+      setTascaAEditar(null);
+    }
   }
 
   const total = tasques.length;
@@ -38,10 +79,17 @@ function App() {
         </p>
       </header>
 
+      <FormularioTarea
+        onGuardar={guardarTasca}
+        tascaAEditar={tascaAEditar}
+        onCancelar={cancelarEdicio}
+      />
+
       <ListaTareas
         tasques={tasques}
         onToggle={canviarEstatTasca}
         onDelete={eliminarTasca}
+        onEdit={seleccionarTascaPerEditar}
       />
     </main>
   );

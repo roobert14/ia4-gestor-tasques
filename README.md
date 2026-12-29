@@ -1,16 +1,14 @@
-# React + Vite
+# Gestor de tasques (IA4)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicació de gestió de tasques desenvolupada amb **React** i **Vite**.
 
-Currently, two official plugins are available:
+## E01 — Llistat i components de tasques
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Model de dades inicials (`src/data/tasques.js`) amb `id`, `titol`, `descripcio`, `prioritat` i `completada`.
+- Components `ListaTareas` (amb `key={tasca.id}` i estat buit) i `Tarea`.
+- Resum derivat directament de les dades (`Total`, `Pendents` i `Completades`) a `App.jsx`.
 
-## React Compiler
+## Comprovacions manuals
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Visualització correcta de les 3 tasques inicials i del resum (`Total: 3 | Pendents: 2 | Completades: 1`) a `http://localhost:5173`.
+- Sense errors a la consola del navegador ni a Vite.

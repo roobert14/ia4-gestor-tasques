@@ -14,6 +14,17 @@ function App() {
     );
   }
 
+  function eliminarTasca(id) {
+    const tasca = tasques.find((t) => t.id === id);
+    const confirmat = window.confirm(
+      `Segur que vols eliminar la tasca "${tasca ? tasca.titol : ''}"?`
+    );
+
+    if (!confirmat) return;
+
+    setTasques((actuals) => actuals.filter((t) => t.id !== id));
+  }
+
   const total = tasques.length;
   const completades = tasques.filter((t) => t.completada).length;
   const pendents = total - completades;
@@ -27,7 +38,11 @@ function App() {
         </p>
       </header>
 
-      <ListaTareas tasques={tasques} onToggle={canviarEstatTasca} />
+      <ListaTareas
+        tasques={tasques}
+        onToggle={canviarEstatTasca}
+        onDelete={eliminarTasca}
+      />
     </main>
   );
 }

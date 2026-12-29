@@ -1,4 +1,4 @@
-export function Tarea({ tasca, onToggle }) {
+export function Tarea({ tasca, onToggle, onDelete }) {
   return (
     <div className={`tasca ${tasca.completada ? 'completada' : ''}`}>
       <header>
@@ -22,6 +22,13 @@ export function Tarea({ tasca, onToggle }) {
           }
         >
           {tasca.completada ? 'Reobrir' : 'Completar'}
+        </button>
+        <button
+          type="button"
+          onClick={() => onDelete(tasca.id)}
+          aria-label={`Eliminar tasca ${tasca.titol}`}
+        >
+          Eliminar
         </button>
       </div>
     </div>

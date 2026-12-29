@@ -1,6 +1,6 @@
 import { Tarea } from './Tarea';
 
-export function ListaTareas({ tasques, onToggle, onDelete }) {
+export function ListaTareas({ tasques, onToggle, onDelete, onEdit }) {
   if (tasques.length === 0) {
     return <p className="estat-buit">No hi ha tasques per mostrar.</p>;
   }
@@ -13,6 +13,7 @@ export function ListaTareas({ tasques, onToggle, onDelete }) {
           tasca={tasca}
           onToggle={onToggle}
           onDelete={onDelete}
+          onEdit={onEdit}
         />
       ))}
     </div>

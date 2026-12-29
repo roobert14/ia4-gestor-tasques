@@ -1,12 +1,27 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
-export function FormularioTarea({ onGuardar }) {
+export function FormularioTarea({ onGuardar, tascaAEditar, onCancelar }) {
   const [titol, setTitol] = useState('');
   const [descripcio, setDescripcio] = useState('');
   const [prioritat, setPrioritat] = useState('mitjana');
   const [errorTitol, setErrorTitol] = useState('');
   const [errorDescripcio, setErrorDescripcio] = useState('');
   const [errorPrioritat, setErrorPrioritat] = useState('');
+
+  useEffect(() => {
+    if (tascaAEditar) {
+      setTitol(tascaAEditar.titol);
+      setDescripcio(tascaAEditar.descripcio);
+      setPrioritat(tascaAEditar.prioritat);
+    } else {
+      setTitol('');
+      setDescripcio('');
+      setPrioritat('mitjana');
+    }
+    setErrorTitol('');
+    setErrorDescripcio('');
+    setErrorPrioritat('');
+  }, [tascaAEditar]);
 
   function enviarFormulari(event) {
     event.preventDefault();
@@ -44,14 +59,16 @@ export function FormularioTarea({ onGuardar }) {
       prioritat: prioritat,
     });
 
-    setTitol('');
-    setDescripcio('');
-    setPrioritat('mitjana');
+    if (!tascaAEditar) {
+      setTitol('');
+      setDescripcio('');
+      setPrioritat('mitjana');
+    }
   }
 
   return (
     <form className="formulari-tasca" onSubmit={enviarFormulari} noValidate>
-      <h2>Nova tasca</h2>
+      <h2>{tascaAEditar ? 'Editar tasca' : 'Nova tasca'}</h2>
 
       <div className="camp">
         <label htmlFor="titol">Títol</label>
@@ -107,7 +124,14 @@ export function FormularioTarea({ onGuardar }) {
       </div>
 
       <div className="accions-formulari">
-        <button type="submit">Afegir tasca</button>
+        <button type="submit">
+          {tascaAEditar ? 'Desar canvis' : 'Afegir tasca'}
+        </button>
+        {tascaAEditar && (
+          <button type="button" onClick={onCancelar}>
+            Cancel·lar
+          </button>
+        )}
       </div>
     </form>
   );

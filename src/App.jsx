@@ -1,11 +1,19 @@
+import { useState } from 'react';
 import { tasquesInicials } from './data/tasques';
 import { ListaTareas } from './components/ListaTareas';
 import './App.css';
 
 function App() {
-  const tasques = tasquesInicials;
+  const [tasques, setTasques] = useState(tasquesInicials);
 
-  // Resum derivat directament de les dades
+  function canviarEstatTasca(id) {
+    setTasques((actuals) =>
+      actuals.map((tasca) =>
+        tasca.id === id ? { ...tasca, completada: !tasca.completada } : tasca
+      )
+    );
+  }
+
   const total = tasques.length;
   const completades = tasques.filter((t) => t.completada).length;
   const pendents = total - completades;
@@ -19,7 +27,7 @@ function App() {
         </p>
       </header>
 
-      <ListaTareas tasques={tasques} />
+      <ListaTareas tasques={tasques} onToggle={canviarEstatTasca} />
     </main>
   );
 }
